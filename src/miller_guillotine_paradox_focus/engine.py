@@ -80,7 +80,7 @@ def apply_guillotine_pruner(budget: int, tasks: list[dict[str, Any]]) -> dict[st
 
 
 def reduce_paradox_pareto(options: list[dict[str, Any]]) -> dict[str, Any]:
-    """Reduce option overload (BLUE #4) to non-dominated Pareto frontier and top-2 winners."""
+    """Reduce option overload to non-dominated Pareto frontier and top-2 winners."""
     if not options:
         raise ValueError("options must not be empty")
 
@@ -128,7 +128,7 @@ def reduce_paradox_pareto(options: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def refract_goal(goal: str) -> dict[str, Any]:
-    """Split a vague multi-clause goal into atomic deliverables (GREEN #100 Refraction)."""
+    """Split a vague multi-clause goal into atomic deliverables via goal refraction."""
     clean = goal.strip()
     if not clean:
         raise ValueError("goal must not be empty")
@@ -154,7 +154,7 @@ def refract_goal(goal: str) -> dict[str, Any]:
 
 
 def score_peak_end_reframe(events: list[float]) -> dict[str, Any]:
-    """Compute Kahneman Peak-End retrospective score (BLUE #2 Reframe)."""
+    """Compute Kahneman Peak-End retrospective score (Reframe)."""
     if not events:
         raise ValueError("events must not be empty")
     vals = [float(x) for x in events]
@@ -177,7 +177,7 @@ def score_peak_end_reframe(events: list[float]) -> dict[str, Any]:
 
 
 def filter_locus_of_control(items: list[dict[str, Any]]) -> dict[str, Any]:
-    """Separate controllable levers from external noise (GREEN #122 Control)."""
+    """Separate controllable levers from external noise (Control)."""
     levers: list[dict[str, Any]] = []
     noise: list[dict[str, Any]] = []
     for item in items:

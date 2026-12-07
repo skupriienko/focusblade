@@ -37,7 +37,7 @@ class GuillotineReport:
 
 @dataclass(frozen=True, slots=True)
 class ParetoReport:
-    """Choice Without Choice (BLUE #4) Pareto frontier reducer output."""
+    """Choice Without Choice Pareto frontier reducer output."""
 
     input_count: int
     frontier_count: int
@@ -50,7 +50,7 @@ class ParetoReport:
 
 @dataclass(frozen=True, slots=True)
 class RefractionSpectrum:
-    """Refraction (GREEN #100) optical goal prism output."""
+    """Refraction optical goal prism output."""
 
     original_goal: str
     atomic_count: int
@@ -62,7 +62,7 @@ class RefractionSpectrum:
 
 @dataclass(frozen=True, slots=True)
 class PeakEndReport:
-    """Reframe (BLUE #2) Peak-End sprint retrospective score."""
+    """Reframe Peak-End sprint retrospective score."""
 
     event_count: int
     peak_score: float
@@ -78,7 +78,7 @@ class PeakEndReport:
 
 @dataclass(frozen=True, slots=True)
 class ControlFilterReport:
-    """Control (GREEN #122) Stoic locus-of-control filter output."""
+    """Control Stoic locus-of-control filter output."""
 
     controllable_count: int
     noise_count: int
