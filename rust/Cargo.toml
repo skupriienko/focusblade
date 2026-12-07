@@ -1,0 +1,9 @@
+[package]
+name = "miller_guillotine_core"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "miller_guillotine_core"
+path = "src/lib.rs"
