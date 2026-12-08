@@ -1,4 +1,4 @@
-"""Immutable data models for miller-guillotine-paradox-focus."""
+"""Immutable data models for focusblade."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass

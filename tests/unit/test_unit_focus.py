@@ -1,7 +1,7 @@
-"""Unit tests for miller-guillotine-paradox-focus engines."""
+"""Unit tests for focusblade engines."""
 from __future__ import annotations
 
-from miller_guillotine_paradox_focus.engine import (
+from focusblade.engine import (
     apply_guillotine_pruner,
     check_miller_wip,
     filter_locus_of_control,
@@ -9,7 +9,7 @@ from miller_guillotine_paradox_focus.engine import (
     refract_goal,
     score_peak_end_reframe,
 )
-from miller_guillotine_paradox_focus.license_guard import verify_license_token
+from focusblade.license_guard import verify_license_token
 
 
 def test_miller_wip_focus3_and_miller7() -> None:

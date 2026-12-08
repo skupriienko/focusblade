@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "miller-guillotine-paradox-focus"
-version = "1.0.0"
-description = "Zero-dependency Attention Optics & Scope-Pruning toolkit: Miller's Law WIP limiter, Guillotine deadline scope-amputation solver, Paradox-of-Choice Pareto reducer, Refraction goal prism, Peak-End Reframe scorer, and Control locus filter with Pure Safe Rust core, CLI, and MCP server."
+name = "focusblade"
+version = "1.0.1"
+description = "Stop shipping bloated sprints and context-switching overload: deterministic Miller WIP gate, Guillotine 0/1 knapsack scope pruner, Pareto option reducer, and Peak-End retrospective scorer with Pure Safe Rust parity."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -39,20 +39,20 @@ dev = [
 ]
 
 [project.scripts]
-miller-guillotine-paradox-focus = "miller_guillotine_paradox_focus.cli:main"
-miller-guillotine-paradox-focus-mcp = "miller_guillotine_paradox_focus.mcp_server:main"
+focusblade = "focusblade.cli:main"
+focusblade-mcp = "focusblade.mcp_server:main"
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/miller-guillotine-paradox-focus"
+Repository = "https://github.com/skupriienko/focusblade"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/miller-guillotine-paradox-focus/issues"
+Issues = "https://github.com/skupriienko/focusblade/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-miller_guillotine_paradox_focus = ["py.typed"]
+focusblade = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

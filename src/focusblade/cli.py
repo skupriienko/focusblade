@@ -1,4 +1,4 @@
-"""Zero-dependency CLI for miller-guillotine-paradox-focus."""
+"""Zero-dependency CLI for focusblade."""
 from __future__ import annotations
 
 import argparse
@@ -19,7 +19,7 @@ from .license_guard import verify_license_token
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="miller-guillotine-paradox-focus",
+        prog="focusblade",
         description="Attention Optics & Scope-Pruning toolkit.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

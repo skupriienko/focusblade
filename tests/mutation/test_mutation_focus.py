@@ -1,9 +1,9 @@
-"""Mutation sensitivity tests for miller-guillotine-paradox-focus."""
+"""Mutation sensitivity tests for focusblade."""
 from __future__ import annotations
 
 import pytest
 
-from miller_guillotine_paradox_focus.engine import (
+from focusblade.engine import (
     apply_guillotine_pruner,
     check_miller_wip,
     score_peak_end_reframe,

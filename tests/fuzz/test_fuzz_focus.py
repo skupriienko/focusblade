@@ -1,4 +1,4 @@
-"""Fuzz and resilience tests for miller-guillotine-paradox-focus."""
+"""Fuzz and resilience tests for focusblade."""
 from __future__ import annotations
 
 import io
@@ -6,12 +6,12 @@ import json
 
 import pytest
 
-from miller_guillotine_paradox_focus.engine import (
+from focusblade.engine import (
     apply_guillotine_pruner,
     reduce_paradox_pareto,
     refract_goal,
 )
-from miller_guillotine_paradox_focus.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
+from focusblade.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
 
 
 def test_fuzz_invalid_inputs_raise_value_error() -> None:

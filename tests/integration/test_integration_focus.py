@@ -6,8 +6,8 @@ import json
 
 import pytest
 
-from miller_guillotine_paradox_focus.cli import main as cli_main
-from miller_guillotine_paradox_focus.mcp_server import PROTOCOL_VERSION, run_stdio_server
+from focusblade.cli import main as cli_main
+from focusblade.mcp_server import PROTOCOL_VERSION, run_stdio_server
 
 
 def test_integration_cli_all_subcommands(capsys: pytest.CaptureFixture[str]) -> None:

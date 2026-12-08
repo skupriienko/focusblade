@@ -8,7 +8,7 @@
 
 ## Reporting a Vulnerability
 
-Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/skupriienko/miller-guillotine-paradox-focus/security/advisories/new).
+Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/skupriienko/focusblade/security/advisories/new).
 
 Do **not** open a public GitHub issue for security vulnerabilities.
 

@@ -1,4 +1,4 @@
-"""MIT Open-Source license verification helper for miller-guillotine-paradox-focus."""
+"""MIT Open-Source license verification helper for focusblade."""
 from __future__ import annotations
 
 from typing import Any

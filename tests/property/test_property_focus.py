@@ -1,10 +1,10 @@
-"""Property-based tests for miller-guillotine-paradox-focus."""
+"""Property-based tests for focusblade."""
 from __future__ import annotations
 
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from miller_guillotine_paradox_focus.engine import (
+from focusblade.engine import (
     apply_guillotine_pruner,
     check_miller_wip,
     reduce_paradox_pareto,
