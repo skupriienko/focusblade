@@ -19,3 +19,6 @@ rust/target/
 target/
 *.so
 .env
+
+.mutmut-cache
+mutants/
