@@ -1,4 +1,5 @@
 """Quickstart example for focusblade."""
+
 from focusblade import (
     apply_guillotine_pruner,
     check_miller_wip,
@@ -20,10 +21,12 @@ pruned = apply_guillotine_pruner(
 )
 assert pruned["delivered_value"] == 17
 
-pareto = reduce_paradox_pareto([
-    {"id": "opt-a", "value": 9, "effort": 2},
-    {"id": "opt-b", "value": 5, "effort": 4},
-])
+pareto = reduce_paradox_pareto(
+    [
+        {"id": "opt-a", "value": 9, "effort": 2},
+        {"id": "opt-b", "value": 5, "effort": 4},
+    ]
+)
 assert pareto["top_two"]
 
 ref = refract_goal("Ship fast auth and clean docs")

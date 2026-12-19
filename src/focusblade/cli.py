@@ -1,4 +1,5 @@
 """Zero-dependency CLI for focusblade."""
+
 from __future__ import annotations
 
 import argparse
@@ -35,7 +36,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_pareto = sub.add_parser("pareto", help="Reduce options to top-2 Pareto winners.")
     p_pareto.add_argument("--options", required=True, help="JSON array of {id, value, effort}.")
 
-    p_refract = sub.add_parser("refract", help="Split vague goal into atomic spectrum deliverables.")
+    p_refract = sub.add_parser(
+        "refract", help="Split vague goal into atomic spectrum deliverables."
+    )
     p_refract.add_argument("--goal", required=True, help="Goal statement.")
 
     p_reframe = sub.add_parser("reframe", help="Score Peak-End sprint retrospective.")

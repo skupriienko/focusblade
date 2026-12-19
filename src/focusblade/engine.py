@@ -1,4 +1,5 @@
 """Core Attention Optics & Scope-Pruning engines with Pure Safe Rust parity."""
+
 from __future__ import annotations
 
 import re
@@ -90,12 +91,14 @@ def reduce_paradox_pareto(options: list[dict[str, Any]]) -> dict[str, Any]:
         eff = float(opt.get("effort", 1.0))
         if eff <= 0:
             raise ValueError("option effort must be positive")
-        enriched.append({
-            "id": str(opt.get("id", f"opt_{idx + 1}")),
-            "value": val,
-            "effort": eff,
-            "efficiency": round(val / eff, 6),
-        })
+        enriched.append(
+            {
+                "id": str(opt.get("id", f"opt_{idx + 1}")),
+                "value": val,
+                "effort": eff,
+                "efficiency": round(val / eff, 6),
+            }
+        )
 
     frontier: list[dict[str, Any]] = []
     dominated: list[dict[str, Any]] = []
@@ -163,7 +166,11 @@ def score_peak_end_reframe(events: list[float]) -> dict[str, Any]:
     peak_end = (peak + end) / 2.0
     mean = sum(vals) / len(vals)
     delta = peak_end - mean
-    verdict = "STRONG_FINISH" if peak_end >= 7.0 else ("RECOVERABLE" if peak_end >= 4.0 else "NEGATIVE_MEMORY")
+    verdict = (
+        "STRONG_FINISH"
+        if peak_end >= 7.0
+        else ("RECOVERABLE" if peak_end >= 4.0 else "NEGATIVE_MEMORY")
+    )
     report = PeakEndReport(
         event_count=len(vals),
         peak_score=round(peak, 6),

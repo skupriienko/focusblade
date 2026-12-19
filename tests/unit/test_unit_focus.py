@@ -1,4 +1,5 @@
 """Unit tests for focusblade engines."""
+
 from __future__ import annotations
 
 from focusblade.engine import (
@@ -57,10 +58,12 @@ def test_peak_end_reframe_and_control_filter() -> None:
     assert pe["peak_end_score"] == 8.0
     assert pe["verdict"] == "STRONG_FINISH"
 
-    ctrl = filter_locus_of_control([
-        {"id": "tests", "controllable": True, "impact": 9},
-        {"id": "competitor_pricing", "controllable": False, "impact": 8},
-    ])
+    ctrl = filter_locus_of_control(
+        [
+            {"id": "tests", "controllable": True, "impact": 9},
+            {"id": "competitor_pricing", "controllable": False, "impact": 8},
+        ]
+    )
     assert ctrl["controllable_count"] == 1
     assert ctrl["noise_count"] == 1
     assert verify_license_token(None)["tier"] == "oss_mit"

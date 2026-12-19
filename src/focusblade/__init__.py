@@ -1,4 +1,5 @@
 """focusblade: Attention Optics & Scope-Pruning toolkit."""
+
 from __future__ import annotations
 
 from .engine import (

@@ -1,4 +1,5 @@
 """Fuzz and resilience tests for focusblade."""
+
 from __future__ import annotations
 
 import io
@@ -37,7 +38,12 @@ def test_fuzz_mcp_invalid_json_and_4mib_guard() -> None:
 
 
 def test_fuzz_mcp_unknown_tool_returns_is_error() -> None:
-    req = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "unknown", "arguments": {}}}
+    req = {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {"name": "unknown", "arguments": {}},
+    }
     stdin = io.StringIO(json.dumps(req) + "\n")
     stdout = io.StringIO()
     run_stdio_server(stdin=stdin, stdout=stdout)

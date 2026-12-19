@@ -1,4 +1,5 @@
 """End-to-end integration tests for CLI and MCP stdio server."""
+
 from __future__ import annotations
 
 import io
@@ -17,7 +18,10 @@ def test_integration_cli_all_subcommands(capsys: pytest.CaptureFixture[str]) -> 
     assert cli_main(["miller", "--items", "A,B,C,D", "--mode", "focus3"]) == 1
     assert json.loads(capsys.readouterr().out)["passed"] is False
 
-    assert cli_main(["guillotine", "--budget", "5", "--tasks", '[{"id":"t1","effort":5,"value":9}]']) == 0
+    assert (
+        cli_main(["guillotine", "--budget", "5", "--tasks", '[{"id":"t1","effort":5,"value":9}]'])
+        == 0
+    )
     assert json.loads(capsys.readouterr().out)["delivered_value"] == 9
 
     assert cli_main(["pareto", "--options", '[{"id":"o1","value":9,"effort":2}]']) == 0
@@ -44,7 +48,13 @@ def test_integration_mcp_stdio_tools() -> None:
             "method": "tools/call",
             "params": {
                 "name": "mgp_guillotine_prune",
-                "arguments": {"budget": 8, "tasks": [{"id": "a", "effort": 5, "value": 9}, {"id": "b", "effort": 3, "value": 7}]},
+                "arguments": {
+                    "budget": 8,
+                    "tasks": [
+                        {"id": "a", "effort": 5, "value": 9},
+                        {"id": "b", "effort": 3, "value": 7},
+                    ],
+                },
             },
         },
     ]

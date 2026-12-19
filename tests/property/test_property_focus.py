@@ -1,4 +1,5 @@
 """Property-based tests for focusblade."""
+
 from __future__ import annotations
 
 from hypothesis import given, settings
