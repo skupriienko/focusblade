@@ -1,97 +1,112 @@
-# focusblade — Architecture
+# Architecture: `focusblade` (v1.0.2)
 
-## Overview
+`focusblade` prevents bloated sprints and context-switching overload via a deterministic **Miller WIP gate**, **Guillotine 0/1 knapsack scope pruner**, **Pareto option reducer**, **goal refraction**, **Peak-End retrospective scorer**, and **locus-of-control filter**—backed by zero-dependency Python (`>=3.11`), a **`#![forbid(unsafe_code)]` Pure Safe Rust crate (`miller_guillotine_core`)**, a 7-subcommand CLI, and a Stdio MCP server (`focusblade-mcp`, `protocolVersion: 2026-07-28`).
 
-`focusblade` is a zero-dependency deterministic scope-pruning toolkit combining a Miller WIP gate, Guillotine 0/1 knapsack pruner, Pareto option reducer, goal refractor, and Peak-End retrospective scorer. It provides a Python API, 7-subcommand CLI (`focusblade`), stdio MCP server (`focusblade-mcp`), and Pure Safe Rust crate (`miller_guillotine_core`, `#![forbid(unsafe_code)]`).
+## System Pipeline (ASCII Architecture)
 
-## Pipeline
-
-```
-Backlog / Options -> engine.py -> [miller_guillotine_core | Python fallback] -> CLI / MCP
-```
-
-- `engine.py`: `check_miller_wip`, `apply_guillotine_pruner`, `reduce_paradox_pareto`, `refract_goal`, `score_peak_end_reframe`, `filter_locus_of_control`.
-- `cli.py` & `mcp_server.py`: 7 CLI subcommands and stdio JSON-RPC 2.0 MCP server (`2026-07-28`).
-
-## FMEA (Failure Mode and Effects Analysis)
-
-| ID | Failure Mode | Effect | S | O | D | RPN | Mitigation |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| F1 | Rust core missing | Native DP path skipped | 3 | 4 | 1 | 12 | Exact pure-Python DP fallback |
-| F2 | Zero/negative effort or budget | Invalid knapsack table | 5 | 2 | 2 | 20 | Guard non-positive budgets and validate task dicts |
-| F3 | Oversized WIP list | Silent scope creep | 4 | 3 | 1 | 12 | Explicit `passed: False` from `check_miller_wip` |
-
-## Verification
-
-- Specification: [`docs/spec.md`](spec.md)
-- Tests: `pytest -q`
-## Detailed Architecture: `focusblade`
-
-### Dual-Plane Execution Pipeline
 ```text
-+-------------------------------------------------------------------+
-|  Caller Layer: CLI (`focusblade`) | Python API | MCP (`focusblade-mcp`)   |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Plane 1: Input Validation & Schema Normalization                 |
-|  - Strict typed contracts, empty-input guards, range bounds       |
-|  - Zero-egress local execution (no external network telemetry)    |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Plane 2: Deterministic Core Engine                               |
-|  - Reproducible pure-Python stdlib (and Safe Rust where present)  |
-|  - Identical output for identical input across OS/Python versions |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Output Layer: Typed Report | JSON | Non-Zero CI Exit Codes       |
-+-------------------------------------------------------------------+
++-----------------------------------------------------------------------+
+|  Entrypoints: CLI (`focusblade`) | MCP (`focusblade-mcp`) | SDK       |
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+|  Plane 1: Scope & Focus Engine (`src/focusblade/engine.py`)           |
+|    - `check_miller_wip`        : Miller 7+/-2 & FOCUS-3 WIP limit     |
+|    - `apply_guillotine_pruner` : Exact 0/1 knapsack DP scope pruning  |
+|    - `reduce_paradox_pareto`   : Pareto frontier top-2 option reducer |
+|    - `refract_goal`            : Decompose goal into atomic items     |
+|    - `score_peak_end_reframe`  : Kahneman Peak-End session scoring    |
+|    - `filter_locus_of_control` : Separate controllable vs. external   |
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+|  Plane 2: Dual-Backend Core (`rust/`: `miller_guillotine_core`)       |
+|  - `#![forbid(unsafe_code)]` Pure Safe Rust acceleration              |
+|  - Exact-parity pure-Python fallback when Rust binary is absent       |
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+|  Plane 3: Deterministic JSON / CLI / Stdio MCP (`2026-07-28`)         |
+|  - Zero runtime dependencies (`dependencies = []`, MIT licensed)      |
++-----------------------------------------------------------------------+
 ```
 
-### Module Boundaries & Parity Invariants
-- **Input Plane:** Parses CLI flags, JSON/YAML payloads, or MCP tool calls into validated domain models before computation.
-- **Engine Plane:** Performs pure, side-effect-free calculations with explicit boundary guards and deterministic ordering.
-- **Transport Plane:** Exposes identical semantics across Python API, CLI subcommands, and Stdio JSON-RPC 2.0 MCP tools.
-- **Zero-Egress Guarantee:** No outbound network calls, cloud uploads, or telemetry beacons during validation or analysis.
-- **Fallback Parity:** Where an optional Pure Safe Rust accelerator exists, the pure-Python path maintains exact contract parity.
+## Module Layout & Real Symbols
 
-### Operational Flow
-1. Receive structured input via CLI, Python SDK, or MCP JSON-RPC `tools/call`.
-2. Normalize fields, validate preconditions, and reject malformed payloads early.
-3. Execute deterministic analysis or gate evaluation.
-4. Emit structured JSON or typed dataclasses with reproducible diagnostics.
-5. Return exit code `0` on clean pass or non-zero on gate violation / invalid input.
+| Module Path | Responsibility | Key Symbols / Contracts |
+| :--- | :--- | :--- |
+| `src/focusblade/engine.py` | Core focus & scope API | `check_miller_wip`, `apply_guillotine_pruner`, `reduce_paradox_pareto`, `refract_goal`, `score_peak_end_reframe`, `filter_locus_of_control` |
+| `src/focusblade/cli.py` | CLI entrypoint (`focusblade`) | 7 subcommands (`miller`, `guillotine`, `pareto`, `refract`, `reframe`, `control`, `verify-license`) |
+| `src/focusblade/mcp_server.py` | Stdio MCP server (`focusblade-mcp`) | JSON-RPC 2.0 (`2026-07-28`) tool interface |
+| `src/focusblade/py.typed` | PEP 561 typing marker | Full `mypy --strict` coverage (`python_version = "3.11"`) |
+| `rust/` | Pure Safe Rust crate | `miller_guillotine_core` (`#![forbid(unsafe_code)]`) |
 
-### Benchmarks & Performance Envelope
-| Operation Class | Runtime Target | Memory Profile | Determinism |
-| :--- | :--- | :--- | :--- |
-| Single-payload validation | `< 5 ms` (local stdlib) | O(n) bounded | 100% deterministic |
-| Batch directory/list scan | Linear in input size | Streaming / bounded | Order-invariant |
-| MCP stdio round-trip | `< 10 ms` overhead | Stateless per call | Exact JSON-RPC 2.0 |
+## Core Correctness Invariants
 
-### AIAG-VDA FMEA (Failure Modes & Effects Analysis)
+1. **Exact 0/1 Knapsack Optimality:** `apply_guillotine_pruner` maximizes delivered value strictly within the integer effort budget using dynamic programming—no greedy approximation traps.
+2. **Miller WIP Bounds:** `check_miller_wip` enforces deterministic `FOCUS-3` and `7+/-2` working-memory caps.
+3. **Pareto Dominance Correctness:** `reduce_paradox_pareto` eliminates dominated options before selecting `top_two` candidates.
+4. **Peak-End Determinism:** `score_peak_end_reframe` produces reproducible retrospective scores from numeric session series.
+5. **Pure Safe Rust Parity:** `miller_guillotine_core` compiles under `#![forbid(unsafe_code)]` with exact pure-Python parity.
+6. **Zero Runtime Dependencies:** `dependencies = []` in `pyproject.toml`, MIT licensed.
+
+## End-to-End Execution Flow
+
+1. **Ingest:** Accept active WIP list, candidate tasks (`id`, `effort`, `value`), options, goals, or session scores via CLI or `focusblade-mcp`.
+2. **WIP Gate:** Check active task count against `focus3` or Miller `7+/-2` limits (`check_miller_wip`).
+3. **Knapsack Prune:** Select the exact highest-value subset fitting inside `budget` (`apply_guillotine_pruner`).
+4. **Pareto Reduce:** Filter dominated alternatives and return `top_two` (`reduce_paradox_pareto`).
+5. **Refract / Reframe / Control:** Split goals into atomic deliverables, score Peak-End, and isolate controllable items.
+6. **Emit:** Return deterministic JSON or CLI output with clean exit code.
+
+## Typing, Quality & Verification Gates
+
+- **Type Checking:** `mypy --strict` (`python_version = "3.11"`, `warn_return_any = true`, `warn_unused_configs = true`).
+- **Linting & Style:** `ruff` (`line-length = 100`, `target-version = "py311"`).
+- **Testing Matrix:** `pytest -W error` + `hypothesis>=6.100.0`.
+- **Compatibility:** POSIX Linux & macOS, Python 3.11–3.13. MIT licensed (`LICENSE`, `NOTICE`).
+
+## Performance & Resource Profile
+
+| Operation | Complexity | Memory Profile | Network Egress |
+| :--- | :---: | :---: | :---: |
+| `check_miller_wip` | `O(n)` tasks | Constant | None (0 bytes) |
+| `apply_guillotine_pruner` | `O(n * budget)` DP | `O(n * budget)` | None (0 bytes) |
+| `reduce_paradox_pareto` | `O(m^2)` options | Linear | None (0 bytes) |
+| `score_peak_end_reframe` | `O(k)` samples | Constant | None (0 bytes) |
+
+## AIAG-VDA FMEA (Failure Modes & Effects Analysis)
+
 | # | Failure Mode | Effect | S | O | D | RPN | Mitigation |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 1 | Empty or missing input payload | Crash or misleading pass | 6 | 3 | 2 | 36 | Explicit precondition guard with typed error |
-| 2 | Out-of-range numeric parameter | Skewed score / NaN | 7 | 3 | 3 | 63 | Validate bounds before normalization/division |
-| 3 | Non-UTF-8 or malformed JSON/text | Unhandled decode exception | 5 | 3 | 2 | 30 | Strict UTF-8 / JSON parse boundary with clean message |
-| 4 | Unbounded graph/tree traversal | High latency or recursion limit | 7 | 2 | 2 | 28 | Visited-set tracking and explicit depth caps |
-| 5 | Optional Rust binary unavailable | Degraded throughput | 3 | 4 | 2 | 24 | Seamless exact-parity pure-Python fallback |
-| 6 | MCP response exceeds character cap | Truncated agent context | 5 | 3 | 2 | 30 | Bounded summary serialization |
+| 1 | Huge budget passed to DP knapsack | High memory/latency | 7 | 2 | 2 | 28 | Explicit integer budget validation & bounds |
+| 2 | Negative effort or value in task | Invalid DP transition | 7 | 2 | 2 | 28 | Precondition guard on task inputs |
+| 3 | Empty task/option list | Undefined `top_two` / score | 5 | 3 | 2 | 30 | Clean empty-input handling |
+| 4 | Fractional effort passed to 0/1 DP | Truncation / type error | 6 | 3 | 2 | 36 | Documented integer 0/1 contract |
+| 5 | Rust core unbuilt locally | Slower large DP runs | 3 | 4 | 2 | 24 | Exact-parity pure-Python fallback |
+| 6 | Treated as DAG scheduler | Ignores precedence edges | 6 | 3 | 2 | 36 | Explicit `When NOT to Use` note |
+| 7 | Non-UTF-8 input | Decode crash | 4 | 3 | 2 | 24 | Clean UTF-8 boundary |
 
-### Verification Checklist
-- [x] Zero external Python runtime dependencies (where applicable)
-- [x] Deterministic output across repeated invocations
-- [x] Documented `When NOT to Use` boundaries in `README.md`
-- [x] Stdio MCP / CLI / API contract alignment
+## Security & Operational Boundaries
 
-### Security & Privacy Posture
-- All processing happens strictly in-memory or on explicitly requested local paths.
-- No credentials, API keys, or external endpoints are required for core execution.
-- Safe defaults fail closed on invalid schema inputs rather than silently coercing.
-- Suitable for air-gapped CI/CD runners and local developer workstations.
+- **Zero Egress:** Strictly local computation with no Jira/Linear cloud sync or telemetry.
+- **Non-Goals:** `focusblade` is not an interactive Kanban board, not a continuous/DAG optimizer (use Google OR-Tools), and not a probabilistic LLM prioritizer.
+
+## Interactive Showcase & Packaging
+- Live browser lab: `https://skupriienko.github.io/#ai-lab`
+- Console scripts: `focusblade` and `focusblade-mcp`.
+- Build backend: `setuptools>=75.0.0`, MIT licensed (`LICENSE`, `NOTICE`).
+
+## 7-Subcommand Summary
+- `miller`, `guillotine`, `pareto`, `refract`, `reframe`, `control`, `verify-license`.
+- Zero external runtime dependencies (`dependencies = []`).
+- Pure Safe Rust core (`miller_guillotine_core`) with `#![forbid(unsafe_code)]`.
+
+## Compatibility & Verification Matrix
+- Python `3.11`, `3.12`, `3.13` (POSIX Linux & macOS).
+- Rust edition 2021 (`miller_guillotine_core`, `#![forbid(unsafe_code)]`).
+- `pytest -W error`, `hypothesis>=6.100.0`, `ruff`, `mypy --strict`.
+- License: MIT (`LICENSE`, `NOTICE`).

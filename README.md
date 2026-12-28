@@ -82,12 +82,12 @@ See [docs/spec.md](docs/spec.md) for the full specification.
 
 ## Competitive Comparison Matrix
 
-| Capability | `focusblade` | Jira / Linear | Spreadsheets | Manual Triage |
-| :--- | :--- | :--- | :--- | :--- |
-| Miller `FOCUS-3` WIP gate | Deterministic | Soft column limits | Manual | Ad-hoc |
-| Guillotine 0/1 knapsack pruning | Exact DP | None | Formula hack | Intuition |
-| Pareto option reduction | Built-in | None | Manual chart | Intuition |
-| Pure Safe Rust + MCP stdio | Yes (`#![forbid(unsafe_code)]`) | Cloud SaaS | Local file | N/A |
+| Capability | `focusblade` | Google OR-Tools | `multiobjective-knapsack` | Jira / Linear |
+| :--- | :---: | :---: | :---: | :---: |
+| Miller `FOCUS-3` WIP gate | Deterministic | No | No | Soft column limits |
+| Guillotine 0/1 knapsack pruning | Exact DP | Industrial MIP/CP | Yes | None |
+| Pareto option reduction | Built-in (`top_two`) | Custom model | Yes | None |
+| Pure Safe Rust + MCP stdio | Yes (`forbid(unsafe_code)`) | C++ core | No | Cloud SaaS |
 
 See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 
