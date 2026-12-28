@@ -2,7 +2,14 @@
 
 [![CI](https://github.com/skupriienko/focusblade/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/focusblade/actions/workflows/ci.yml) ![Version v1.0.1](https://img.shields.io/badge/version-v1.0.1-blue.svg) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
 
+`focusblade` is a zero-dependency deterministic CLI, Python SDK, and Stdio MCP tool designed for reproducible local verification with zero external telemetry.
+
+## The Problem
 Stop shipping bloated sprints and context-switching overload: deterministic Miller WIP gate, Guillotine 0/1 knapsack scope pruner, Pareto option reducer, and Peak-End retrospective scorer with Pure Safe Rust parity.
+
+```
+Backlog -> [Miller WIP Gate] -> [Guillotine 0/1 Knapsack] -> [Pareto Top-2 + Peak-End]
+```
 
 ## Installation
 
@@ -72,6 +79,17 @@ See [docs/spec.md](docs/spec.md) for the full specification.
 
 - **CLI subcommands:** `miller`, `guillotine`, `pareto`, `refract`, `reframe`, `control`, `verify-license`
 - **MCP server:** `focusblade-mcp` (stdio JSON-RPC 2.0)
+
+## Competitive Comparison Matrix
+
+| Capability | `focusblade` | Jira / Linear | Spreadsheets | Manual Triage |
+| :--- | :--- | :--- | :--- | :--- |
+| Miller `FOCUS-3` WIP gate | Deterministic | Soft column limits | Manual | Ad-hoc |
+| Guillotine 0/1 knapsack pruning | Exact DP | None | Formula hack | Intuition |
+| Pareto option reduction | Built-in | None | Manual chart | Intuition |
+| Pure Safe Rust + MCP stdio | Yes (`#![forbid(unsafe_code)]`) | Cloud SaaS | Local file | N/A |
+
+See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 
 ## When NOT to Use
 
